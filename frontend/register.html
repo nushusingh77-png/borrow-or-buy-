@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join the Circle - Borrow or Buy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body,
+    html {
+      height: 100%;
+      width: 100%;
+      background-color: #f8f9fa;
+    }
+
+    .main-container {
+      display: flex;
+      min-height: 100vh;
+      /* Allow scrolling content */
+      width: 100%;
+      /* overflow: hidden; Removed to allow scrolling */
+    }
+
+    /* Left Side - Visual & Branding */
+    .visual-side {
+      flex: 1;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.9), rgba(124, 58, 237, 0.8)),
+        url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1600&q=80') center center/cover;
+      display: flex;
+      flex-direction: column;
+      /* justify-content: center; Removed to allow margin-auto centering without overlap */
+      padding: 40px;
+      /* Reduced padding slightly */
+      color: white;
+      position: relative;
+    }
+
+    .visual-side::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/cubes.png');
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .brand-logo {
+      margin-bottom: 20px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      animation: brandGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes brandGlow {
+
+      0%,
+      100% {
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+      }
+
+      50% {
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.6);
+      }
+    }
+
+    .brand-logo .and {
+      font-size: 20px;
+      font-weight: 600;
+      opacity: 0.9;
+      font-style: italic;
+      margin: 0 4px;
+    }
+
+
+    .hero-content {
+      z-index: 2;
+      max-width: 500px;
+      margin-top: auto;
+      /* Push to center vertically */
+      margin-bottom: auto;
+      /* Push to center vertically */
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      /* Slightly smaller title */
+      line-height: 1.1;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      /* Tighter gap */
+    }
+
+    .feature-item {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 15px;
+      /* Smaller padding for smaller boxes */
+      border-radius: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .feature-item h3 {
+      font-size: 1rem;
+      /* Smaller font */
+      margin-bottom: 5px;
+    }
+
+    .feature-item span {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    /* Right Side - Form */
+    .form-side {
+      flex: 0.8;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      position: relative;
+    }
+
+    .form-container {
+      width: 100%;
+      max-width: 400px;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-header {
+      margin-bottom: 30px;
+    }
+
+    .form-header h2 {
+      font-size: 2rem;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .form-header p {
+      color: #666;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #444;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 14px 16px;
+      padding-left: 45px;
+      border: 2px solid #eee;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .input-wrapper i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+      font-size: 1.2rem;
+      transition: color 0.3s;
+    }
+
+    .input-wrapper input:focus {
+      border-color: #FF5722;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.1);
+    }
+
+    .input-wrapper input:focus+i {
+      color: #FF5722;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: #FF5722;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+      box-shadow: 0 4px 15px rgba(255, 87, 34, 0.3);
+    }
+
+    .btn-submit:hover {
+      background: #E64A19;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 87, 34, 0.4);
+    }
+
+    .auth-links {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    .auth-links a {
+      color: #FF5722;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .auth-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Notification Popup */
+    .popup {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 15px 25px;
+      border-radius: 8px;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      display: none;
+      align-items: center;
+      gap: 15px;
+      z-index: 1000;
+      border-left: 5px solid;
+      animation: slideIn 0.4s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+      }
+
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    .popup.success {
+      border-color: #4CAF50;
+    }
+
+    .popup.error {
+      border-color: #F44336;
+    }
+
+    .popup i {
+      font-size: 1.2rem;
+    }
+
+    .popup.success i {
+      color: #4CAF50;
+    }
+
+    .popup.error i {
+      color: #F44336;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 900px) {
+      .main-container {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .visual-side {
+        padding: 40px 30px;
+        min-height: 300px;
+        flex: none;
+      }
+
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .form-side {
+        padding: 40px 20px;
+        flex: 1;
+      }
+
+      .brand-logo {
+        top: 20px;
+        left: 30px;
+      }
+    }
+  </style>
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <div class="main-container">
+    <!-- Left Side: Visuals -->
+    <div class="visual-side">
+      <div class="brand-logo">
+        Borrow <span class="and">or</span> Buy
+      </div>
+
+      <div class="hero-content">
+        <h1>Share More,<br>Buy Less.</h1>
+        <p>Join our community to borrow tools, books, and clothes. Save money and reduce waste by sharing with your
+          neighbors.</p>
+
+        <div class="features-grid">
+          <div class="feature-item">
+            <i class="fa-solid fa-screwdriver-wrench fa-2x" style="margin-bottom:10px; display:block;"></i>
+            <h3>Tools</h3>
+            <span>Find drills, saws & more</span>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-book-open fa-2x" style="margin-bottom:10px; display:block;"></i>
+            <h3>Books</h3>
+            <span>Share stories & knowledge</span>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-shirt fa-2x" style="margin-bottom:10px; display:block;"></i>
+            <h3>Clothes</h3>
+            <span>Style for every occasion</span>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-users fa-2x" style="margin-bottom:10px; display:block;"></i>
+            <h3>Community</h3>
+            <span>Connect with neighbors</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Form -->
+    <div class="form-side">
+      <div class="form-container">
+        <div class="form-header">
+          <h2>Create Account</h2>
+          <p>Start your sharing journey today</p>
+        </div>
+
+        <form id="registerForm">
+          <div class="input-group">
+            <label>Full Name</label>
+            <div class="input-wrapper">
+              <input type="text" id="name" placeholder="John Doe" required>
+              <i class="fa-regular fa-user"></i>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Email Address</label>
+            <div class="input-wrapper">
+              <input type="email" id="email" placeholder="john@example.com" required>
+              <i class="fa-regular fa-envelope"></i>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+            <div class="input-wrapper">
+              <input type="password" id="password" placeholder="••••••••" required>
+              <i class="fa-solid fa-lock"></i>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Contact Number</label>
+            <div class="input-wrapper">
+              <input type="tel" id="contactNo" placeholder="+91 98765 43210" required>
+              <i class="fa-solid fa-phone"></i>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Confirm Password</label>
+            <div class="input-wrapper">
+              <input type="password" id="confirmPassword" placeholder="••••••••" required>
+              <i class="fa-solid fa-lock"></i>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Role</label>
+            <select id="role"
+              style="width:100%; padding: 12px 15px; border: 2px solid #eee; border-radius: 10px; font-size: 1rem; color: #555;">
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            Create Account <i class="fa-solid fa-arrow-right" style="margin-left:8px;"></i>
+          </button>
+        </form>
+
+        <div class="auth-links">
+          Already have an account? <a href="login.html">Log In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="popup" class="popup">
+    <i id="popup-icon" class="fa-solid fa-check-circle"></i>
+    <span id="popup-msg">Success!</span>
+  </div>
+
+  <script>
+    const popup = document.getElementById("popup");
+    const popupMsg = document.getElementById("popup-msg");
+    const popupIcon = document.getElementById("popup-icon");
+
+    function showPopup(message, type = "success") {
+      popupMsg.textContent = message;
+      popup.className = `popup ${type}`;
+      if (type === 'success') {
+        popupIcon.className = 'fa-solid fa-check-circle';
+      } else {
+        popupIcon.className = 'fa-solid fa-circle-exclamation';
+      }
+
+      popup.style.display = "flex";
+      setTimeout(() => { popup.style.display = "none"; }, 3000);
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const contactNo = document.getElementById("contactNo").value;
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const btn = this.querySelector('button');
+
+      if (password !== confirmPassword) {
+        showPopup("Passwords do not match!", "error");
+        return;
+      }
+
+      const role = document.getElementById('role').value;
+
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Creating Account...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('http://localhost:5000/api/users/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, contactNo, password, role })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          showPopup("Account created successfully!", "success");
+          setTimeout(() => {
+            window.location.href = 'login.html';
+          }, 1500);
+        } else {
+          showPopup(data.message || "Registration failed", "error");
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+        }
+      } catch (err) {
+        console.error(err);
+        showPopup("Error connecting to server", "error");
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+
+</html>
